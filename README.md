@@ -12,24 +12,34 @@
  ╚══╝╚══╝  ╚═════╝      ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝
 ```
 
-**`> DSM · FATEC · SÃO JOSÉ DOS CAMPOS <`**
+**`> 2º DSM · FATEC · SÃO JOSÉ DOS CAMPOS <`**<br>
+**`> 2026 <`**
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)]()
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)]()
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)]()
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)]()
+[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)]()
 [![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)]()
 [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)]()
-
+[![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)]()
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)]()
+> Para detalhes sobre cada tecnologia utilizada, consulte [`TECNOLOGIAS.md`](./TECNOLOGIAS.md).
 </div>
 
+## `$ index`
+
+<h3 align="center"><a href="#-whoami">whoami</a> | <a href="#-sections">sections</a> | <a href="#-tech-stacktxt">tech-stack</a> | <a href="#-git-clone--run">como rodar</a> | <a href="#-tree">tree</a> | <a href="#-roteiro">roteiro</a> | <a href="#-contact">contato</a> | <a href="#-status">status</a></h3><br>
+
 ## `$ whoami`
+> Uma breve apresentação sobre mim e minha trajetória.
 
-> Engenheiro. Estudante de TI. Criando soluções.
+Engenheiro. Estudante de TI. Criando soluções.
 
-Portfólio pessoal desenvolvido como projeto acadêmico do 2º semestre de DSM — FATEC/SJC, na disciplina de Desenvolvimento Web II. Feito com HTML, CSS, JavaScript e Python (Flask), com rotas GET, POST, PUT e DELETE para gerenciamento dinâmico do conteúdo.
+Portfólio pessoal desenvolvido como projeto acadêmico do 2º semestre de DSM — FATEC/SJC, na disciplina de Desenvolvimento Web II. Feito com HTML, CSS, JavaScript, Node.js, Express e Prisma ORM conectado ao MySQL, com rotas GET, POST, PUT e DELETE para gerenciamento dinâmico do conteúdo persistido em banco de dados.
 
 ## `$ ./sections`
+> Mapa das seções disponíveis no portfólio e o que cada uma apresenta.
 
 | Seção | Descrição |
 |-------|-----------|
@@ -41,6 +51,7 @@ Portfólio pessoal desenvolvido como projeto acadêmico do 2º semestre de DSM �
 | `#contato` | Formulário e redes sociais |
 
 ## `$ tech-stack.txt`
+> Tecnologias utilizadas no desenvolvimento do projeto, divididas entre front-end e back-end.
 
 ```bash
 $ frontend --list
@@ -57,6 +68,7 @@ $ backend --list
 ```
 
 ## `$ git clone & ./run`
+> Passo a passo para clonar o repositório e rodar o projeto localmente na sua máquina.
 
 ```bash
 # Clone o repositório
@@ -88,6 +100,7 @@ python app.py
 ```
 
 ## `$ tree`
+> Estrutura de arquivos e pastas do projeto — como o código está organizado no repositório.
 
 ```
 Portfolio-Terminal/
@@ -122,8 +135,11 @@ Portfolio-Terminal/
 ├── README.md
 └── ROTEIRO.md
 ```
+## `$ roteiro`
+Instruções detalhadas para demonstração do CRUD via Thunder Client e MySQL Workbench disponíveis em [`ROTEIRO.md`](./ROTEIRO.md).
 
 ## `$ ./contact`
+> Canais para entrar em contato ou acompanhar meu trabalho.
 
 <div align="center">
 
