@@ -58,7 +58,7 @@ const meses = {
   jul:7, ago:8, set:9, out:10, nov:11, dez:12
 };
 
-fetch("http://127.0.0.1:5000/projetos")
+fetch("http://127.0.0.1:3000/projetos")
   .then(r => r.json())
   .then(dados => {
     // Ordena do mais recente para o mais antigo

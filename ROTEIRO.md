@@ -1,4 +1,4 @@
-# ROTEIRO DE DEMONSTRAÇÃO — ATIVIDADE 2
+# ROTEIRO DE DEMONSTRAÇÃO — ATIVIDADE 3
 
 # MÉTODO HTTP (CRUD)
 
@@ -9,33 +9,35 @@
 |**U** pdate | **PUT**    | EDITA um registro existente
 |**D** elete | **DELETE** | REMOVE um registro
 
-## 1. Iniciar o servidor Flask
+## 1. Iniciar o servidor Node.js
 
 ```bash
-cd Portfolio-Terminal
-source venv/Scripts/activate
-python app.py
+cd Portfolio-Terminal/server
+node index.js
 ```
+
+- Servidor sobe em `http://localhost:3000`
+- Conectado ao banco MySQL via Prisma ORM
 
 ## 2. Abrir o site
 
 - No VSCode clicar em **Go Live** (barra inferior direita)
 - Site abre em `http://127.0.0.1:5500`
-- Verificar que os projetos carregam dinamicamente do Flask
+- Verificar que formação, cursos, skills e projetos carregam dinamicamente do banco de dados
 
 ## DEMONSTRAÇÃO DE CRUD POR `THUNDER CLIENT`
 
 ## 3. GET
 
 - Método: `GET`
-- URL: `http://127.0.0.1:5000/projetos`
+- URL: `http://localhost:3000/projetos`
 - Clicar em **Send**
-- ✅ Retorna lista de projetos em JSON
+- ✅ Retorna lista de projetos em JSON persistidos no MySQL
 
 ## 4. POST
 
 - Método: `POST`
-- URL: `http://127.0.0.1:5000/projetos`
+- URL: `http://localhost:3000/projetos`
 - Aba **Body → JSON:**
 
 ```json
@@ -51,12 +53,12 @@ python app.py
 }
 ```
 - Clicar em **Send**
-- ✅ Retorna projeto criado com status 201
+- ✅ Retorna projeto criado com status 201 e persistido no banco
 
 ## 5. PUT
 
 - Método: `PUT`
-- URL: `http://127.0.0.1:5000/projetos/1`
+- URL: `http://localhost:3000/projetos/1`
 - Aba **Body → JSON:**
 
 ```json
@@ -67,21 +69,49 @@ python app.py
 ```
 
 - Clicar em **Send**
-- ✅ Retorna projeto atualizado
+- ✅ Retorna projeto atualizado e salvo no banco
 
 ## 6. DELETE
 
 - Método: `DELETE`
-- URL: `http://127.0.0.1:5000/projetos/3`
+- URL: `http://localhost:3000/projetos/3`
 - Clicar em **Send**
-- ✅ Retorna mensagem de sucesso
+- ✅ Retorna mensagem de sucesso e registro removido do banco
 
 ## 7. Demonstrar painel admin no site
 
 - Acessar Admin com senha
 - Navegar entre Formação, Cursos, Skills e Projetos
-- Preencher o formulário e adicionar uma nova formação, cursos, skills ou projetos
 - Itens já cadastrados aparecem para edição/remoção
-- Formulário permite adicionar novos registros e cancelar já existentes
+- Formulário permite adicionar novos registros e cancelar edição
 
-> **Observação:** Os dados adicionados via POST ou painel admin são perdidos ao reiniciar o Flask pois ficam na memória. Na Atividade 3 serão persistidos no banco de dados.
+## 8. DEMONSTRAÇÃO DE CRUD POR `MySQL Workbench`
+
+### INSERT (Create)
+```sql
+USE portfolio_db;
+
+INSERT INTO projeto (nome, data, descricao, semestre, categoria, tecnologias, link, github)
+VALUES ('Novo Projeto', 'mai/2026', 'Inserido direto no banco.', '2º sem. · FATEC', 'academico', '["HTML","CSS"]', 'https://github.com', 'https://github.com');
+```
+- ✅ Recarregar o site — projeto aparece automaticamente
+
+### SELECT (Read)
+```sql
+SELECT * FROM projeto;
+```
+- ✅ Retorna todos os registros persistidos
+
+### UPDATE (Update)
+```sql
+UPDATE projeto SET nome = 'Projeto Atualizado', descricao = 'Atualizado via Workbench.' WHERE id = 5;
+```
+- ✅ Recarregar o site — alteração refletida
+
+### DELETE (Delete)
+```sql
+DELETE FROM projeto WHERE id = 5;
+```
+- ✅ Recarregar o site — projeto removido
+
+> **Observação:** Os dados são persistidos no banco MySQL via Prisma ORM. Reiniciar o servidor não perde os dados. Alterações feitas diretamente no Workbench refletem imediatamente no site após recarregar.

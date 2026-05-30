@@ -30,7 +30,7 @@ function abrirAdmin() {
 async function verificarSenha() {
   const senha = document.getElementById("admin-senha").value;
 
-  const resposta = await fetch("http://127.0.0.1:5000/admin/login", {
+  const resposta = await fetch("http://127.0.0.1:3000/admin/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ senha: senha })
@@ -38,7 +38,7 @@ async function verificarSenha() {
 
   const dados = await resposta.json();
 
-  if (dados.autorizado) {
+  if (dados.sucesso) {
     document.getElementById("admin-login").style.display = "none";
     document.getElementById("admin-conteudo").style.display = "block";
   } else {

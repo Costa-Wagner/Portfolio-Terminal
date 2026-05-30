@@ -4,7 +4,7 @@
 
 /* ================================== READ (listar) ====================================*/
 async function carregarFormacaoAdmin() {
-  const resposta = await fetch("http://127.0.0.1:5000/formacao");
+  const resposta = await fetch("http://127.0.0.1:3000/formacao");
   const dados = await resposta.json();
   const lista = document.getElementById("lista-formacao-admin");
   lista.innerHTML = "";
@@ -30,10 +30,11 @@ async function adicionarFormacao(event) {
     icone:       document.getElementById("formacao-icone").value,
     curso:       document.getElementById("formacao-curso").value,
     instituicao: document.getElementById("formacao-instituicao").value,
-    periodo:     document.getElementById("formacao-periodo").value
+    periodo:     document.getElementById("formacao-periodo").value,
+    status:      document.getElementById("formacao-status").value
   };
 
-  const resposta = await fetch("http://127.0.0.1:5000/formacao", {
+  const resposta = await fetch("http://127.0.0.1:3000/formacao", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(novo)
@@ -51,7 +52,7 @@ async function adicionarFormacao(event) {
 
 /* =============================== READ (buscar p editar) ================================*/
 async function preencherEdicaoFormacao(id) {
-  const resposta = await fetch("http://127.0.0.1:5000/formacao");
+  const resposta = await fetch("http://127.0.0.1:3000/formacao");
   const dados = await resposta.json();
   const f = dados.find(f => f.id === id);
 
@@ -59,6 +60,7 @@ async function preencherEdicaoFormacao(id) {
   document.getElementById("formacao-curso").value       = f.curso;
   document.getElementById("formacao-instituicao").value = f.instituicao;
   document.getElementById("formacao-periodo").value     = f.periodo;
+  document.getElementById("formacao-status").value = f.status;
 
   const btn = document.getElementById("btn-submit-formacao");
   btn.textContent = "► Salvar Edição";
@@ -73,10 +75,11 @@ async function salvarEdicaoFormacao(id) {
     icone:       document.getElementById("formacao-icone").value,
     curso:       document.getElementById("formacao-curso").value,
     instituicao: document.getElementById("formacao-instituicao").value,
-    periodo:     document.getElementById("formacao-periodo").value
+    periodo:     document.getElementById("formacao-periodo").value,
+    status:      document.getElementById("formacao-status").value
   };
 
-  const resposta = await fetch(`http://127.0.0.1:5000/formacao/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/formacao/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(atualizado)
@@ -93,7 +96,7 @@ async function salvarEdicaoFormacao(id) {
 async function removerFormacao(id) {
   if (!confirm("Remover esta formação?")) return;
 
-  const resposta = await fetch(`http://127.0.0.1:5000/formacao/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/formacao/${id}`, {
     method: "DELETE"
   });
 
@@ -110,6 +113,7 @@ function resetarFormFormacao() {
   document.getElementById("formacao-curso").value       = "";
   document.getElementById("formacao-instituicao").value = "";
   document.getElementById("formacao-periodo").value     = "";
+  document.getElementById("formacao-status").value = "";
 
   const btn = document.getElementById("btn-submit-formacao");
   btn.textContent = "► Adicionar Formação";
