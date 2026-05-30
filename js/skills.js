@@ -1,20 +1,24 @@
 /* ===========================================================================
-                                  SKILLS.js
+                              SKILLS.js
 =========================================================================== */
-// ===== GERAR CARDS DE SKILLS =====
-// ② Repetição - cria um card para cada habilidade do array
 
-fetch("http://127.0.0.1:3000/skills")
-  .then(res => res.json())
-  .then(skills => {
-    const listaSkills = document.getElementById("lista-skills");
+const skills = [
+  { "id": 1, "icone": "🌐", "nome": "HTML5" },
+  { "id": 2, "icone": "🎨", "nome": "CSS3" },
+  { "id": 3, "icone": "⚡", "nome": "JavaScript" },
+  { "id": 4, "icone": "🐍", "nome": "Python" },
+  { "id": 5, "icone": "🐙", "nome": "GitHub" },
+  { "id": 6, "icone": "▲", "nome": "Vercel" }
+];
 
-    for (let i = 0; i < skills.length; i++) {
-      listaSkills.innerHTML += `
-        <div class="skill-card">
-          <span>${skills[i].icone}</span>
-          <p>${skills[i].nome}</p>
-        </div>
-      `;
-    }
-  });
+const listaSkills = document.getElementById("lista-skills");
+listaSkills.innerHTML = "";
+
+skills.forEach(skill => {
+  listaSkills.innerHTML += `
+    <div class="skill-card">
+      <span>${skill.icone}</span>
+      <p>${skill.nome}</p>
+    </div>
+  `;
+});
