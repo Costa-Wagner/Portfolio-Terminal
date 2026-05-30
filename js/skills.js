@@ -4,7 +4,7 @@
 // ===== GERAR CARDS DE SKILLS =====
 // ② Repetição - cria um card para cada habilidade do array
 
-fetch("http://127.0.0.1:5000/skills")
+fetch("http://127.0.0.1:3000/skills")
   .then(res => res.json())
   .then(skills => {
     const listaSkills = document.getElementById("lista-skills");

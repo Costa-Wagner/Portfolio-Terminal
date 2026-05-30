@@ -4,7 +4,7 @@
 
 /* ================================== READ (listar) ====================================*/
 async function carregarCursosAdmin() {
-  const resposta = await fetch("http://127.0.0.1:5000/cursos");
+  const resposta = await fetch("http://127.0.0.1:3000/cursos");
   const dados = await resposta.json();
   const lista = document.getElementById("lista-cursos-admin");
   lista.innerHTML = "";
@@ -29,14 +29,15 @@ async function adicionarCurso(event) {
   const novo = {
     nome:        document.getElementById("curso-nome").value,
     horas:       document.getElementById("curso-horas").value,
+    carga:       document.getElementById("curso-horas").value,
     instituicao: document.getElementById("curso-instituicao").value,
-    ano:         document.getElementById("curso-ano").value,
+    ano:         parseInt(document.getElementById("curso-ano").value),
     descricao:   document.getElementById("curso-descricao").value,
     certificado: document.getElementById("curso-certificado").value,
     link:        document.getElementById("curso-link").value
   };
 
-  const resposta = await fetch("http://127.0.0.1:5000/cursos", {
+  const resposta = await fetch("http://127.0.0.1:3000/cursos", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(novo)
@@ -55,7 +56,7 @@ async function adicionarCurso(event) {
 
 /* =============================== READ (buscar p editar) ================================*/
 async function preencherEdicaoCurso(id) {
-  const resposta = await fetch("http://127.0.0.1:5000/cursos");
+  const resposta = await fetch("http://127.0.0.1:3000/cursos");
   const dados = await resposta.json();
   const c = dados.find(c => c.id === id);
 
@@ -79,14 +80,15 @@ async function salvarEdicaoCurso(id) {
   const atualizado = {
     nome:        document.getElementById("curso-nome").value,
     horas:       document.getElementById("curso-horas").value,
+    carga:       document.getElementById("curso-horas").value,
     instituicao: document.getElementById("curso-instituicao").value,
-    ano:         document.getElementById("curso-ano").value,
+    ano:         parseInt(document.getElementById("curso-ano").value),
     descricao:   document.getElementById("curso-descricao").value,
     certificado: document.getElementById("curso-certificado").value,
     link:        document.getElementById("curso-link").value
   };
 
-  const resposta = await fetch(`http://127.0.0.1:5000/cursos/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/cursos/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(atualizado)
@@ -103,7 +105,7 @@ async function salvarEdicaoCurso(id) {
 async function removerCurso(id) {
   if (!confirm("Remover este curso?")) return;
 
-  const resposta = await fetch(`http://127.0.0.1:5000/cursos/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/cursos/${id}`, {
     method: "DELETE"
   });
 

@@ -4,7 +4,7 @@
 
 /* ================================== READ (listar) ====================================*/
 async function carregarSkillsAdmin() {
-  const resposta = await fetch("http://127.0.0.1:5000/skills");
+  const resposta = await fetch("http://127.0.0.1:3000/skills");
   const dados = await resposta.json();
   const lista = document.getElementById("lista-skills-admin");
   lista.innerHTML = "";
@@ -31,7 +31,7 @@ async function adicionarSkill(event) {
     nome:  document.getElementById("skill-nome").value
   };
 
-  const resposta = await fetch("http://127.0.0.1:5000/skills", {
+  const resposta = await fetch("http://127.0.0.1:3000/skills", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(novo)
@@ -50,7 +50,7 @@ async function adicionarSkill(event) {
 
 /* =============================== READ (buscar p editar) ================================*/
 async function preencherEdicaoSkill(id) {
-  const resposta = await fetch("http://127.0.0.1:5000/skills");
+  const resposta = await fetch("http://127.0.0.1:3000/skills");
   const dados = await resposta.json();
   const s = dados.find(s => s.id === id);
 
@@ -71,7 +71,7 @@ async function salvarEdicaoSkill(id) {
     nome:  document.getElementById("skill-nome").value
   };
 
-  const resposta = await fetch(`http://127.0.0.1:5000/skills/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/skills/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(atualizado)
@@ -88,7 +88,7 @@ async function salvarEdicaoSkill(id) {
 async function removerSkill(id) {
   if (!confirm("Remover esta skill?")) return;
 
-  const resposta = await fetch(`http://127.0.0.1:5000/skills/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/skills/${id}`, {
     method: "DELETE"
   });
 

@@ -5,7 +5,7 @@
 /* ================================== READ (listar) ====================================*/
 async function carregarProjetosAdmin() {
     
-  const resposta = await fetch("http://127.0.0.1:5000/projetos");
+  const resposta = await fetch("http://127.0.0.1:3000/projetos");
   const dados = await resposta.json();
   const lista = document.getElementById("lista-projetos-admin");
   lista.innerHTML = "";
@@ -38,7 +38,7 @@ async function adicionarProjeto(event) {
     github:      document.getElementById("admin-github").value
   };
 
-  const resposta = await fetch("http://127.0.0.1:5000/projetos", {
+  const resposta = await fetch("http://127.0.0.1:3000/projetos", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(novo)
@@ -60,7 +60,7 @@ async function adicionarProjeto(event) {
 
 /* =============================== READ (buscar p editar) ================================*/
 async function preencherEdicaoProjeto(id) {
-  const resposta = await fetch("http://127.0.0.1:5000/projetos");
+  const resposta = await fetch("http://127.0.0.1:3000/projetos");
   const dados = await resposta.json();
   const p = dados.find(p => p.id === id);
 
@@ -96,7 +96,7 @@ async function salvarEdicaoProjeto(id) {
     github:      document.getElementById("admin-github").value
   };
 
-  const resposta = await fetch(`http://127.0.0.1:5000/projetos/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/projetos/${id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(atualizado)
@@ -113,7 +113,7 @@ async function salvarEdicaoProjeto(id) {
 async function removerProjeto(id) {
   if (!confirm("Remover este projeto?")) return;
 
-  const resposta = await fetch(`http://127.0.0.1:5000/projetos/${id}`, {
+  const resposta = await fetch(`http://127.0.0.1:3000/projetos/${id}`, {
     method: "DELETE"
   });
 

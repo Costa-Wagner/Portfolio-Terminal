@@ -4,11 +4,12 @@
 
 // ===== GERAR LISTA DE CURSOS =====
 // ② Repetição - percorre o array e cria um item para cada curso
-fetch("http://127.0.0.1:5000/cursos")
+fetch("http://127.0.0.1:3000/cursos")
   .then(res => res.json())
   .then(cursos => {
     const listaCursos = document.getElementById("lista-cursos");
 
+    listaCursos.innerHTML = "";
     for (let i = 0; i < cursos.length; i++) {
       listaCursos.innerHTML += `
         <li class="curso-card">

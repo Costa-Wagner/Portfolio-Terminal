@@ -17,8 +17,9 @@
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)]()
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)]()
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)]()
-[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
-[![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)]()
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)]()
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)]()
+[![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)]()
 
 </div>
 
@@ -48,8 +49,10 @@ $ frontend --list
   → JavaScript
 
 $ backend --list
-  → Python
-  → Flask
+  → Node.js
+  → Express
+  → Prisma ORM
+  → MySQL
   → REST API (GET · POST · PUT · DELETE)
 ```
 
@@ -81,32 +84,43 @@ python app.py
 ```
 → Atividade 1 ✅ front-end estático
 → Atividade 2 ✅ back-end Flask + CRUD completo + painel admin
-→ Atividade 3 🟡 banco de dados (MySQL/SQLite) "em desenvolvimento"
+→ Atividade 3 ✅ Node.js + Express + Prisma + MySQL
 ```
 
 ## `$ tree`
 
 ```
-Portfolio_Terminal/
-├── app.py
-├── index.html
-├── README.md
-├── js/
-│   ├── script.js
-│   ├── formacao.js
-│   ├── cursos.js
-│   ├── skills.js
-│   ├── projetos.js
-│   ├── admin.js
-│   ├── admin-formacao.js
-│   ├── admin-cursos.js
-│   ├── admin-skills.js
-│   └── admin-projetos.js
+Portfolio-Terminal/
+├── server/
+│   ├── prisma/
+│   │   └── schema.prisma
+│   ├── .env
+│   ├── index.js
+│   ├── package.json
+│   ├── prisma.config.ts
+│   └── tsconfig.json
 ├── css/
 │   └── style.css
-└── imagem/
-    ├── imagens/
-    └── logos/
+├── imagem/
+│   ├── imagens/
+│   │   └── CERTIFICADOS/
+│   └── logos/
+├── js/
+│   ├── admin-cursos.js
+│   ├── admin-formacao.js
+│   ├── admin-projetos.js
+│   ├── admin-skills.js
+│   ├── admin.js
+│   ├── cursos.js
+│   ├── formacao.js
+│   ├── projetos.js
+│   ├── script.js
+│   └── skills.js
+├── .env
+├── .gitignore
+├── index.html
+├── README.md
+└── ROTEIRO.md
 ```
 
 ## `$ ./contact`
